@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — DailyFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #6C63FF;
+    --primary-soft: #EEF0FF;
+    --primary-mid: #A5A0FF;
+    --text-main: #1A1A2E;
+    --text-body: #3D3D5C;
+    --text-muted: #8B8BAD;
+    --surface: #FFFFFF;
+    --bg: #F8F7FF;
+    --border: #E8E6FF;
+    --accent-green: #10B981;
+    --accent-green-soft: #ECFDF5;
+    --accent-amber: #F59E0B;
+    --accent-amber-soft: #FFFBEB;
+    --accent-red: #EF4444;
+    --accent-red-soft: #FEF2F2;
+    --radius: 14px;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text-body);
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #6C63FF, #9B59B6);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg { width: 20px; height: 20px; fill: white; }
+
+  .logo-text {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--text-main);
+    letter-spacing: -0.3px;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 32px 56px;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+    margin-bottom: 24px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  h1.hero-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 400;
+    color: var(--text-main);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--primary);
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 540px;
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .meta-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .meta-icon svg { width: 14px; height: 14px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Layout ── */
+  .layout {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  /* ── Sidebar TOC ── */
+  .toc {
+    position: sticky;
+    top: 72px;
+  }
+
+  .toc-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .toc-list { list-style: none; }
+
+  .toc-list li { margin-bottom: 2px; }
+
+  .toc-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+
+  .toc-list a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .toc-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--primary-mid);
+    min-width: 18px;
+  }
+
+  /* ── Content ── */
+  .content { min-width: 0; }
+
+  /* Summary card */
+  .summary-card {
+    background: var(--primary-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+
+  .summary-card p {
+    font-size: 15px;
+    color: var(--primary);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .summary-card strong { font-weight: 600; }
+
+  /* Sections */
+  .section {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--primary-mid);
+    padding-top: 6px;
+    min-width: 28px;
+  }
+
+  .section h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text-main);
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Info boxes */
+  .info-box {
+    display: flex;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    border: 1px solid;
+  }
+
+  .info-box.green { background: var(--accent-green-soft); border-color: #A7F3D0; }
+  .info-box.amber { background: var(--accent-amber-soft); border-color: #FDE68A; }
+  .info-box.red { background: var(--accent-red-soft); border-color: #FECACA; }
+  .info-box.purple { background: var(--primary-soft); border-color: var(--border); }
+
+  .info-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .info-icon.green { color: var(--accent-green); }
+  .info-icon.amber { color: var(--accent-amber); }
+  .info-icon.red { color: var(--accent-red); }
+  .info-icon.purple { color: var(--primary); }
+
+  .info-box p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .info-box.green p { color: #065F46; }
+  .info-box.amber p { color: #78350F; }
+  .info-box.red p { color: #7F1D1D; }
+  .info-box.purple p { color: #4338CA; }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 20px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .data-table th {
+    background: var(--bg);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 12px 16px;
+    color: var(--text-body);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg); }
+
+  .data-table td:first-child {
+    font-weight: 500;
+    color: var(--text-main);
+    white-space: nowrap;
+  }
+
+  /* List */
+  .policy-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .policy-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.7;
+    padding: 6px 0;
+  }
+
+  .policy-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary-mid);
+    margin-top: 9px;
+    flex-shrink: 0;
+  }
+
+  /* Rights grid */
+  .rights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .right-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .right-card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .right-card-icon svg { width: 16px; height: 16px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .right-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .right-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Contact card */
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .contact-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6C63FF, #9B59B6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 18px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .contact-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .contact-info p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .contact-link:hover { opacity: 0.75; }
+
+  .contact-link svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Footer */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover { color: var(--primary); }
+
+  /* Responsive */
+  @media (max-width: 680px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { display: none; }
+    .hero { padding: 40px 20px; }
+    .layout { padding: 32px 20px 60px; }
+    .header-inner { padding: 14px 20px; }
+    .rights-grid { grid-template-columns: 1fr; }
+    footer { padding: 24px 20px; }
+    h1.hero-title { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <span class="logo-text">DailyFlow</span>
+    <span class="header-badge">Privacy Policy</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Legal Document</div>
+    <h1 class="hero-title">Your privacy,<br><em>our responsibility.</em></h1>
+    <p class="hero-subtitle">We built DailyFlow to help you manage your personal finances. This policy explains what data we collect, how we use it, and the rights you have over it.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="meta-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        Effective: January 1, 2025
+      </div>
+      <div class="meta-item">
+        <div class="meta-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        Last updated: June 2025
+      </div>
+      <div class="meta-item">
+        <div class="meta-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        10 min read
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Layout -->
+<div class="layout">
+
+  <!-- Sidebar TOC -->
+  <aside class="toc">
+    <p class="toc-label">Contents</p>
+    <ul class="toc-list">
+      <li><a href="#overview"><span class="toc-num">01</span> Overview</a></li>
+      <li><a href="#data-collected"><span class="toc-num">02</span> Data we collect</a></li>
+      <li><a href="#how-we-use"><span class="toc-num">03</span> How we use data</a></li>
+      <li><a href="#data-storage"><span class="toc-num">04</span> Data storage</a></li>
+      <li><a href="#firebase"><span class="toc-num">05</span> Firebase & Google</a></li>
+      <li><a href="#sharing"><span class="toc-num">06</span> Data sharing</a></li>
+      <li><a href="#security"><span class="toc-num">07</span> Security</a></li>
+      <li><a href="#your-rights"><span class="toc-num">08</span> Your rights</a></li>
+      <li><a href="#children"><span class="toc-num">09</span> Children</a></li>
+      <li><a href="#changes"><span class="toc-num">10</span> Policy changes</a></li>
+      <li><a href="#contact"><span class="toc-num">11</span> Contact us</a></li>
+    </ul>
+  </aside>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Summary -->
+    <div class="summary-card">
+      <p><strong>Plain English summary:</strong> DailyFlow stores almost all your data locally on your own device. We use Firebase only for authentication (login/register). We do not sell your data. We do not share it with third parties for advertising. Your financial transactions never leave your device unless you explicitly export them.</p>
+    </div>
+
+    <!-- 01 Overview -->
+    <div class="section" id="overview">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Overview</h2>
+      </div>
+      <p>DailyFlow ("we", "our", or "us") is a personal finance management application developed by Touhidul Islam, operating under Tripbaz Bangladesh. This Privacy Policy governs your use of the DailyFlow mobile application ("App") on Android and iOS devices.</p>
+      <p>By using DailyFlow, you agree to the collection and use of information as described in this policy. If you disagree with any part of this policy, please discontinue use of the App.</p>
+      <div class="info-box green">
+        <svg class="info-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <p><strong>Privacy by design:</strong> DailyFlow is built with a local-first architecture. Your financial data — transactions, budgets, notes, reminders — is stored exclusively on your device using encrypted local storage (Hive). We cannot access this data.</p>
+      </div>
+    </div>
+
+    <!-- 02 Data Collected -->
+    <div class="section" id="data-collected">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Data we collect</h2>
+      </div>
+      <p>We collect the minimum data necessary to provide the App's functionality. Here is a complete breakdown:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data type</th>
+            <th>What we collect</th>
+            <th>Where stored</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account info</td>
+            <td>Name, email address, profile photo (optional)</td>
+            <td>Firebase Auth (Google servers)</td>
+          </tr>
+          <tr>
+            <td>Transactions</td>
+            <td>Amount, category, date, notes, payment method</td>
+            <td>Local device only (Hive)</td>
+          </tr>
+          <tr>
+            <td>Budgets & Goals</td>
+            <td>Budget limits, savings goal amounts and names</td>
+            <td>Local device only (Hive)</td>
+          </tr>
+          <tr>
+            <td>Reminders & Notes</td>
+            <td>Reminder title, date/time, category, notes content</td>
+            <td>Local device only (Hive)</td>
+          </tr>
+          <tr>
+            <td>App settings</td>
+            <td>Currency, theme, notification preferences</td>
+            <td>Local device only (Hive)</td>
+          </tr>
+          <tr>
+            <td>Security PIN</td>
+            <td>SHA-256 hash only — never plain text</td>
+            <td>Local device only (Hive)</td>
+          </tr>
+          <tr>
+            <td>Usage analytics</td>
+            <td>None collected</td>
+            <td>N/A</td>
+          </tr>
+          <tr>
+            <td>Device identifiers</td>
+            <td>None collected</td>
+            <td>N/A</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box purple">
+        <svg class="info-icon purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>We do <strong>not</strong> collect location data, contacts, call logs, SMS messages, camera images, or any other device sensor data.</p>
+      </div>
+    </div>
+
+    <!-- 03 How We Use Data -->
+    <div class="section" id="how-we-use">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>How we use your data</h2>
+      </div>
+      <p>The data we collect is used solely for the purposes described below. We do not use your data for advertising, profiling, or any commercial purpose beyond operating the App.</p>
+      <ul class="policy-list">
+        <li>To create and manage your account through Firebase Authentication</li>
+        <li>To enable you to log in securely using email/password or Google Sign-In</li>
+        <li>To display your name and profile initial within the App interface</li>
+        <li>To send reminder notifications you have explicitly scheduled within the App</li>
+        <li>To generate PDF financial reports when you choose to export your data</li>
+        <li>To restore your account if you reinstall the App (login only — financial data is local)</li>
+      </ul>
+      <div class="info-box amber">
+        <svg class="info-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p><strong>Note on exported PDFs:</strong> When you export a PDF report, it is generated entirely on your device and shared via your device's native sharing system. We do not receive or store copies of your exported reports.</p>
+      </div>
+    </div>
+
+    <!-- 04 Data Storage -->
+    <div class="section" id="data-storage">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Data storage &amp; retention</h2>
+      </div>
+      <p>DailyFlow uses a <strong>local-first architecture</strong>. All financial data is stored on your device using Hive — a fast, lightweight NoSQL database. This data never leaves your device unless you explicitly export it.</p>
+      <p><strong>What happens to your data when you delete the App?</strong> All locally stored data (transactions, notes, reminders, budgets, PIN) is permanently deleted when you uninstall the App. Your Firebase authentication account remains active unless you explicitly request deletion.</p>
+      <p><strong>Retention of authentication data:</strong> Your Firebase account (name + email) is retained until you request account deletion. You can request this by contacting us — we will delete your Firebase account within 30 days.</p>
+      <div class="info-box green">
+        <svg class="info-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <p><strong>Backup tip:</strong> Since your financial data is stored locally, we recommend using the PDF export or JSON export features regularly to keep a personal backup. If you change devices, local data cannot be transferred automatically.</p>
+      </div>
+    </div>
+
+    <!-- 05 Firebase -->
+    <div class="section" id="firebase">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Firebase &amp; Google services</h2>
+      </div>
+      <p>DailyFlow uses <strong>Firebase Authentication</strong> provided by Google LLC to manage user accounts and secure logins. When you register or sign in, Firebase processes your email address and name on Google's servers.</p>
+      <p>Google's data handling for Firebase is governed by the <a href="https://policies.google.com/privacy" target="_blank" style="color: var(--primary); font-weight: 500;">Google Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy" target="_blank" style="color: var(--primary); font-weight: 500;">Firebase Privacy &amp; Security documentation</a>.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Firebase service</th>
+            <th>Purpose</th>
+            <th>Data involved</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Firebase Auth</td>
+            <td>Account creation &amp; login</td>
+            <td>Email, name, UID token</td>
+          </tr>
+          <tr>
+            <td>Google Sign-In</td>
+            <td>One-tap login via Google</td>
+            <td>Google account name &amp; email</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>We do not use Firebase Firestore, Firebase Analytics, Firebase Crashlytics, or any other Firebase service. We do not use Google AdMob or any advertising SDK.</p>
+    </div>
+
+    <!-- 06 Data Sharing -->
+    <div class="section" id="sharing">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Data sharing &amp; disclosure</h2>
+      </div>
+      <p>We do not sell, trade, rent, or otherwise transfer your information to third parties. We do not share your data with advertisers or data brokers.</p>
+      <p>We may disclose your information only in the following limited circumstances:</p>
+      <ul class="policy-list">
+        <li><strong>Service providers:</strong> Firebase/Google for authentication only, as described above</li>
+        <li><strong>Legal requirements:</strong> If required by law, court order, or governmental authority</li>
+        <li><strong>Protection of rights:</strong> If necessary to protect the safety, rights, or property of DailyFlow, its users, or the public</li>
+        <li><strong>Business transfer:</strong> In the event of a merger or acquisition, your data would be transferred to the acquiring entity under the same privacy protections</li>
+      </ul>
+      <div class="info-box green">
+        <svg class="info-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <p>DailyFlow is <strong>completely ad-free</strong>. We do not integrate any advertising network, social media tracker, or third-party analytics SDK.</p>
+      </div>
+    </div>
+
+    <!-- 07 Security -->
+    <div class="section" id="security">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Security measures</h2>
+      </div>
+      <p>We take the security of your data seriously. DailyFlow implements multiple layers of protection:</p>
+      <ul class="policy-list">
+        <li><strong>Local encryption:</strong> Hive database stores data in an encrypted format on-device</li>
+        <li><strong>PIN hashing:</strong> Your PIN is never stored in plain text. We use SHA-256 with a unique salt before storing</li>
+        <li><strong>Biometric authentication:</strong> Integrates with your device's secure biometric hardware (fingerprint / Face ID)</li>
+        <li><strong>Firebase security:</strong> Authentication tokens are handled by Firebase's industry-standard security infrastructure</li>
+        <li><strong>No plain text passwords:</strong> Passwords are managed entirely by Firebase — we never see or store them</li>
+        <li><strong>Automatic re-lock:</strong> The App automatically locks when moved to the background if PIN or biometric lock is enabled</li>
+      </ul>
+      <div class="info-box amber">
+        <svg class="info-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap: round; stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>While we implement strong security measures, no method of electronic storage is 100% secure. We encourage you to use the PIN or biometric lock feature and keep your device OS updated.</p>
+      </div>
+    </div>
+
+    <!-- 08 Your Rights -->
+    <div class="section" id="your-rights">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2>Your rights &amp; choices</h2>
+      </div>
+      <p>You have full control over your data. Here are the rights available to you:</p>
+
+      <div class="rights-grid">
+        <div class="right-card">
+          <div class="right-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h4>Access</h4>
+          <p>View all your data within the App at any time</p>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <h4>Edit</h4>
+          <p>Update your profile name, email, and phone anytime</p>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">
+            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </div>
+          <h4>Delete</h4>
+          <p>Clear all local data via Settings → Clear All Data</p>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h4>Export</h4>
+          <p>Export all data as PDF or JSON from Settings</p>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h4>Account deletion</h4>
+          <p>Request full Firebase account deletion by emailing us</p>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </div>
+          <h4>Opt out</h4>
+          <p>Disable notifications anytime in Settings</p>
+        </div>
+      </div>
+
+      <p>To exercise your rights regarding Firebase authentication data (account deletion, data export), please contact us directly at the email below. We will respond within 30 days.</p>
+    </div>
+
+    <!-- 09 Children -->
+    <div class="section" id="children">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <h2>Children's privacy</h2>
+      </div>
+      <p>DailyFlow is not directed to children under the age of 13 (or 16 in certain jurisdictions, including the European Union). We do not knowingly collect personal information from children under these ages.</p>
+      <p>If we become aware that a child under 13 has provided us with personal information, we will delete such information from our records immediately. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.</p>
+      <div class="info-box red">
+        <svg class="info-icon red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <p>If you are under 13 years of age, please do not use this App or provide any personal information to us.</p>
+      </div>
+    </div>
+
+    <!-- 10 Changes -->
+    <div class="section" id="changes">
+      <div class="section-header">
+        <span class="section-num">10</span>
+        <h2>Changes to this policy</h2>
+      </div>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, or legal requirements. When we make material changes, we will:</p>
+      <ul class="policy-list">
+        <li>Update the "Last updated" date at the top of this page</li>
+        <li>Display an in-app notification informing you of the update</li>
+        <li>For significant changes, request your acknowledgment before continuing to use the App</li>
+      </ul>
+      <p>We encourage you to review this Privacy Policy periodically. Your continued use of DailyFlow after changes are posted constitutes your acceptance of the updated policy.</p>
+    </div>
+
+    <!-- 11 Contact -->
+    <div class="section" id="contact">
+      <div class="section-header">
+        <span class="section-num">11</span>
+        <h2>Contact us</h2>
+      </div>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact us:</p>
+      <div class="contact-card">
+        <div class="contact-avatar">TI</div>
+        <div class="contact-info">
+          <h4>Touhidul Islam</h4>
+          <p>Developer — DailyFlow / Tripbaz Bangladesh</p>
+          <div class="contact-links">
+            <a href="mailto:touhidulislam066@gmail.com" class="contact-link">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              touhidulislam066@gmail.com
+            </a>
+            <a href="https://tripbazbangladesh.com" target="_blank" class="contact-link">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              tripbazbangladesh.com
+            </a>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top: 20px; font-size: 14px; color: var(--text-muted);">We aim to respond to all privacy-related inquiries within <strong>5 business days</strong>. For account deletion requests, please allow up to 30 days for complete removal.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <p>© 2025 DailyFlow · Tripbaz Bangladesh · All rights reserved</p>
+    <p>This Privacy Policy was last updated on <strong>June 2025</strong></p>
+    <div class="footer-links">
+      <a href="#overview">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="mailto:touhidulislam066@gmail.com">Contact</a>
+      <a href="https://tripbazbangladesh.com" target="_blank">Website</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
